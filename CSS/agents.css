@@ -1,0 +1,55 @@
+#navbar{
+    margin: 0;
+    padding: 0;
+    height: 64px;
+    background: linear-gradient(70deg, #13175B 0%, #0e2e6b 45%, #07547A 100%);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    color: white;
+}
+
+body{
+    margin: 0;
+    padding: 0 ;
+}
+
+#logo{
+   height: 64px;
+   width: 64px;
+   margin-left: 20px;
+}
+
+p{
+    margin-left: 8px;
+    font-size: 14px;
+}
+#dropdown{
+    margin-left: 20px;
+}
+#ver_border{
+    margin-left: 10px;
+    border-right: 1px solid;
+    height: 100%;
+    color: white;
+    opacity: 18%;
+}
+#small_border{
+    border-right: 1px solid;
+    height: 16px;
+    margin-left: 20px;
+    margin-right: 20px;
+    opacity: 18%;
+}
+
+#shortcuts{
+    border: 1px solid white;
+    border-radius: 3px;
+    height: 35px;
+    width: 176px;
+}
+
+.icon{
+    margin-left: 10px;
+    margin-right: 10px;
+}
