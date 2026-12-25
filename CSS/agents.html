@@ -1,42 +1,237 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title> Agents </title>
-        <link rel="stylesheet" href="agents.css">
-    </head>
-    
-    <body>
-        <nav id="navbar">
-            <img src="images/flower.png" id="logo">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Agents</title>
+    <link rel="stylesheet" href="agents.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <nav id="navbar" aria-label="Primary">
+        <img src="images/flower.png" id="logo" alt="Logo">
 
-            <p>Mobile Collection <br>& payments</p>
-            <img src="images/dropdown.svg" id="dropdown">
-            <div id="ver_border"></div>
+        <div class="brand-switcher">
+            <span class="brand-title">Mobile Collection<br>&amp; payments</span>
+            <img src="images/dropdown.svg" class="dropdown" alt="" aria-hidden="true">
+        </div>
 
-            <p>Home</p>
-            <div id="small_border"></div>
+        <div class="ver_border" aria-hidden="true"></div>
 
-            <p>Agents</p>
-            <div id="small_border"></div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <span class="small_border" aria-hidden="true"></span>
 
-             <p>Accounts</p>
-             <img src="images/dropdown.svg" id="dropdown">
-            <div id="small_border"></div>
+            <a href="#agents" id="agents" aria-current="page">Agents</a>
+            <span class="small_border" aria-hidden="true"></span>
 
-            <p>Micro Finance</p>
-            <img src="images/dropdown.svg" id="dropdown">
-            <div id="small_border"></div>
+            <a href="#accounts">Accounts <img src="images/dropdown.svg" class="dropdown" alt="" aria-hidden="true"></a>
+            <span class="small_border" aria-hidden="true"></span>
 
-            <p>Reports</p>
-            <div id="shortcuts">
-            <img src="images/noun_Skip_861784.svg">
-            <p>Shortcuts for quick nav</p>
+            <a href="#micro-finance">Micro Finance <img src="images/dropdown.svg" class="dropdown" alt="" aria-hidden="true"></a>
+            <span class="small_border" aria-hidden="true"></span>
+
+            <a href="#reports">Reports</a>
+        </div>
+
+        <div class="right_nav">
+            <button type="button" id="shortcuts">
+                <img src="images/noun_Skip_861784.svg" alt="" id="noun_skip_icon" aria-hidden="true">
+                <span id="quick_nav">Shortcuts for Quick Nav</span>
+            </button>
+
+            <button type="button" class="icon-btn" aria-label="Info">
+                <img src="images/info.png" alt="" height="20" width="20">
+            </button>
+            <button type="button" class="icon-btn" aria-label="Settings">
+                <img src="images/settings.png" alt="" height="20" width="20">
+            </button>
+            <button type="button" class="icon-btn" aria-label="Notifications">
+                <img src="images/notification.png" alt="" height="20" width="20">
+            </button>
+
+            <div class="ver_border" aria-hidden="true"></div>
+
+            <button type="button" class="icon-btn" aria-label="Profile">
+                <img src="images/face.png" alt="User profile" height="32" width="32" class="avatar">
+            </button>
+        </div>
+    </nav>
+
+    <header id="page_header">
+        <a href="#home" class="crumb-link">Home</a>
+        <span class="crumb-sep">&gt;</span>
+        <span class="crumb-current">Agents</span>
+    </header>
+    <hr>
+
+    <main class="page-container">
+        <section id="Branch" aria-label="Branch and Licence Status">
+            <div class="filter-group">
+                <label for="branch-select">Select Branch</label>
+                <select id="branch-select" name="branch">
+                    <option value="Solapur" selected>Solapur</option>
+                    <option value="Kolhapur">Kolhapur</option>
+                    <option value="Pune">Pune</option>
+                    <option value="Mumbai">Mumbai</option>
+                </select>
             </div>
-            <img src="images/info.png" alt="info" height="20px" width="20px" class="icon">
-            <img src="images/settings.png" alt="settings" height="20px" width="20px" class="icon">
-            <img src="images/notification.png" alt="notification" height="20px" width="20px" class="icon">
-            <div id="ver_border"></div>
-            <img src="images/face.png" alt="dp" class="icon">
-        </nav>
-    </body>
+
+            <div class="license-group">
+                <span class="license-label">Licence Status</span>
+                <button type="button" id="purchased" class="license-pill">
+                    <span>Purchased</span>
+                    <strong>3</strong>
+                </button>
+                <span id="used" class="license-pill">
+                    <span>Used</span>
+                    <strong>3</strong>
+                </span>
+            </div>
+
+            <button type="button" id="add-agent-btn">+ Add Agent</button>
+        </section>
+
+        <section class="table-card" aria-label="Agents list">
+            <div class="table-responsive">
+                <table class="agents-table">
+                    <thead>
+                        <tr>
+                            <th>Agent Name</th>
+                            <th>City</th>
+                            <th>Data Transferred<br>on</th>
+                            <th>Mobile Status</th>
+                            <th>Block Status</th>
+                            <th>Grace Days</th>
+                            <th>GPS Status</th>
+                            <th>Agent Limit</th>
+                            <th>Disable<br>Payments</th>
+                            <th class="actions-col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="agent-name">Raj Sharma</td>
+                            <td>Solapur</td>
+                            <td>01/7/2021</td>
+                            <td><span class="badge badge-danger">No</span></td>
+                            <td>No</td>
+                            <td>1</td>
+                            <td>Route &amp; Transaction</td>
+                            <td>10,000</td>
+                            <td class="disable-yes">Yes</td>
+                            <td class="actions-col"><button type="button" class="action-dots" aria-label="Actions for Raj Sharma">•••</button></td>
+                        </tr>
+                        <tr>
+                            <td class="agent-name">Dhiraj Tamankar</td>
+                            <td>Kolhapur</td>
+                            <td>12/6/2021</td>
+                            <td class="status-text">Registered</td>
+                            <td>No</td>
+                            <td>3</td>
+                            <td>Route &amp; Transaction</td>
+                            <td>10,000</td>
+                            <td>No</td>
+                            <td class="actions-col"><button type="button" class="action-dots" aria-label="Actions for Dhiraj Tamankar">•••</button></td>
+                        </tr>
+                        <tr>
+                            <td class="agent-name">Ashish Nair</td>
+                            <td>Solapur</td>
+                            <td>12/6/2021</td>
+                            <td><span class="badge badge-danger">No</span></td>
+                            <td><span class="badge badge-danger">Yes</span></td>
+                            <td>1</td>
+                            <td>Route &amp; Transaction</td>
+                            <td>10,000</td>
+                            <td class="disable-yes">Yes</td>
+                            <td class="actions-col"><button type="button" class="action-dots" aria-label="Actions for Ashish Nair">•••</button></td>
+                        </tr>
+                        <tr>
+                            <td class="agent-name">Manish Patel</td>
+                            <td>Kolhapur</td>
+                            <td>12/6/2021</td>
+                            <td><span class="badge badge-danger">No</span></td>
+                            <td>No</td>
+                            <td>9</td>
+                            <td>Route &amp; Transaction</td>
+                            <td>2,000</td>
+                            <td>No</td>
+                            <td class="actions-col"><button type="button" class="action-dots" aria-label="Actions for Manish Patel">•••</button></td>
+                        </tr>
+                        <tr>
+                            <td class="agent-name">Raj Sharma</td>
+                            <td>Solapur</td>
+                            <td>12/6/2021</td>
+                            <td class="status-text">Registered</td>
+                            <td>No</td>
+                            <td>13</td>
+                            <td>Route &amp; Transaction</td>
+                            <td>4,300</td>
+                            <td>No</td>
+                            <td class="actions-col"><button type="button" class="action-dots" aria-label="Actions for Raj Sharma">•••</button></td>
+                        </tr>
+                        <tr>
+                            <td class="agent-name">Rishi Ranka</td>
+                            <td>Kolhapur</td>
+                            <td>5/4/2021</td>
+                            <td class="status-text">Registered</td>
+                            <td>No</td>
+                            <td>4</td>
+                            <td>Route &amp; Transaction</td>
+                            <td>10,000</td>
+                            <td>Yes</td>
+                            <td class="actions-col"><button type="button" class="action-dots" aria-label="Actions for Rishi Ranka">•••</button></td>
+                        </tr>
+                        <tr>
+                            <td class="agent-name">Hihal Shah</td>
+                            <td>Kolhapur</td>
+                            <td>1/4/2021</td>
+                            <td><span class="badge badge-danger">No</span></td>
+                            <td><span class="badge badge-danger">Yes</span></td>
+                            <td>1</td>
+                            <td>Route &amp; Transaction</td>
+                            <td>8,90</td>
+                            <td>No</td>
+                            <td class="actions-col"><button type="button" class="action-dots" aria-label="Actions for Hihal Shah">•••</button></td>
+                        </tr>
+                        <tr>
+                            <td class="agent-name">Paresh Shedgonkar</td>
+                            <td>Kolhapur</td>
+                            <td>16/1/2021</td>
+                            <td><span class="badge badge-danger">No</span></td>
+                            <td>No</td>
+                            <td>3</td>
+                            <td>Route &amp; Transaction</td>
+                            <td>2,311</td>
+                            <td>Yes</td>
+                            <td class="actions-col"><button type="button" class="action-dots" aria-label="Actions for Paresh Shedgonkar">•••</button></td>
+                        </tr>
+                        <tr>
+                            <td class="agent-name">Raj Sharma</td>
+                            <td>Kolhapur</td>
+                            <td>07/12/2020</td>
+                            <td><span class="badge badge-danger">No</span></td>
+                            <td>No</td>
+                            <td>1</td>
+                            <td>Route &amp; Transaction</td>
+                            <td>10,000</td>
+                            <td>Yes</td>
+                            <td class="actions-col"><button type="button" class="action-dots" aria-label="Actions for Raj Sharma">•••</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="table-footer" aria-label="Pagination">
+            <span class="showing-text">Showing 1 to 10 of 50 entries</span>
+            <nav class="pagination" aria-label="Table pages">
+                <a href="#prev" class="page-link prev">◀ Prev</a>
+                <a href="#page-1" class="page-num active" aria-current="page">1</a>
+                <a href="#page-2" class="page-num">2</a>
+                <a href="#page-3" class="page-num">3</a>
+                <a href="#next" class="page-link next">Next ▶</a>
+            </nav>
+        </footer>
+    </main>
+</body>
 </html>
